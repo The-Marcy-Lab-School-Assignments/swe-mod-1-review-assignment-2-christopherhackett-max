@@ -26,14 +26,16 @@ Part B: How would you modify the code so that reassigning `playlist2.songCount` 
 
 ### Response 1
 
-Your response...
+`15` is going to be logged to the console, this is because `playlist2` is defined as `playlist1` and because objects are **reference types** `playlist2` is **referencing the same location in memory** as `playlist1`. So when `playlist2.songCount` is updated to `15`, `playlist1.songCount` is also updated to `15`
+
+I would modify `playlist2` to be a **copy** of `playlist1` instead of the actual object itself.
 
 **Corrected Code:**
 
 ```js
 // fix this!
 const playlist1 = { name: "My Favorites", songCount: 10 };
-const playlist2 = playlist1;
+const playlist2 = {...playlist1};
 playlist2.songCount = 15;
 console.log(playlist1.songCount);
 ```
@@ -60,9 +62,14 @@ For each task below, identify which array method (forEach, filter, map, find, or
 
 ### Response 2
 
-Your response...
 
----
+1. I would use `students.filter()` to find all students who scored over 85 and return a new array only containing those students. 
+
+2. I would use `students.find()` to **only** find the specified student.
+
+3. I would use `students.reduce()` to add all of the grades then divide by the amount of students then return the result.
+
+4. I would use `students.forEach()` to push a string of each student into an array
 
 ## Prompt 3
 
@@ -82,7 +89,7 @@ console.log(upperCaseLetters);
 
 ### Response 3
 
-Your response...
+The error occurs because `capitalize()` is being **called immediately** instead of passed as a callback to `map`. This executes `capitalize()` with no arguments, returning `undefined`, which `map` then tries to use as a function. Fix it by removing the parentheses `letters.map(capitalize)`. To avoid this in the future, remember that `map`, `filter`, and similar array methods expect a function reference, not a function call.
 
 ---
 
@@ -111,4 +118,8 @@ const grandTotal = orders.reduce((sum, order) => {
 
 ### Response 4
 
-Your response...
+A: `grandTotal` will equal `135` 
+
+B: The `0` at the end of reduce is the `initalValue` of `sum` (the `accumulator`). It is important because it makes sure that every element of the array is being processed. If the `initalValue` isn't provided, the first value of the `accumulator` will be set to the first element of the array instead.
+
+C. In the first iteration of reduce the value of `sum` is `0`, the value of `order` is `45`. What gets returned is `sum` (0) plus `order.total` (45). Now `sum` is equal to 45 and in the next iteration it adds the next `order.total`.
