@@ -69,7 +69,7 @@ For each task below, identify which array method (forEach, filter, map, find, or
 
 3. I would use `students.reduce()` to add all of the grades then divide by the amount of students then return the result.
 
-4. I would use `students.forEach()` to push a string of each student into an array
+4. I would use `students.forEach()` and push a string of each student into an empty array
 
 ## Prompt 3
 
